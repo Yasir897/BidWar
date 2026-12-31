@@ -1,0 +1,82 @@
+/* cities.css : main table in the middle, one slab for each city */
+#p-cities.on{display:flex;flex-direction:column;min-height:max(630px,calc(100vh - 64px));overflow:clip}
+#p-cities .stage{--h:clamp(28px,calc(5.6vh - 12.5px),50px);--rw:clamp(250px,20vw,360px);position:relative;flex:1;min-height:calc(var(--h)*10 + 96px);display:grid;grid-template-columns:1fr var(--rw) 1fr;column-gap:120px;padding:0 56px;background:var(--night);overflow:hidden}
+#p-cities .slab{position:absolute;top:0;bottom:0;width:calc(50% - var(--rw)/2 + 10px)}
+#p-cities .slab.l{left:0;clip-path:polygon(0 0,100% 0,calc(100% - 60px) 100%,0 100%);background:repeating-linear-gradient(90deg,rgba(255,248,225,.05) 0 1px,transparent 1px 4px),linear-gradient(107deg,#a87b33,#d9b163 38%,#efd397 66%,#c4964a)}
+#p-cities .slab.k2{right:0;clip-path:polygon(60px 0,100% 0,100% 100%,0 100%);background:linear-gradient(107deg,transparent 30%,rgba(190,235,212,.13) 46%,transparent 66%),linear-gradient(#287459,#164a39)}
+#p-cities .city,#p-cities .main{position:relative;padding-top:clamp(14px,2.6vh,34px);min-width:0}
+#p-cities .city .num{font-size:min(10vw,17vh);letter-spacing:-.012em;line-height:.86}
+#p-cities .city p{margin:6px 0 clamp(10px,2vh,22px);font-size:19px;font-style:italic;white-space:nowrap}
+#p-cities .cnt::before{content:", "}
+#p-cities .lhr{color:var(--dark)}
+#p-cities .khi{text-align:right}
+#p-cities .khi .num{margin-left:-110px}
+#p-cities .khi .slots{margin-left:auto}
+#p-cities .main{text-align:center}
+#p-cities .main h2{font-size:42px;text-transform:none}
+#p-cities .main.view h2{color:var(--brass-lit)}
+#p-cities .main p{height:24px;margin-bottom:8px;font-size:16px;color:var(--sage);white-space:nowrap}
+#p-cities .slots{width:var(--rw)}
+#p-cities .slots i{display:block;height:calc(var(--h) - 4px);margin-bottom:4px;border:1px solid currentColor;opacity:.28}
+#p-cities .rows{position:absolute;left:0;top:0;list-style:none}
+#p-cities .rows li{position:absolute;left:0;top:0;width:var(--rw);height:calc(var(--h) - 4px);display:grid;grid-template-columns:44px 1fr auto;align-items:center;color:var(--dark);background:var(--ivory);will-change:transform}
+#p-cities .rows b{align-self:stretch;display:grid;place-items:center;font:900 22px/1 var(--disp);color:var(--ivory);background:#7a561c}
+#p-cities .rows .khi{text-align:left}
+#p-cities .rows .khi b{background:#0d3427}
+#p-cities .rows .none b{background:var(--garnet)}
+#p-cities .rows strong{padding-left:12px;text-align:left;font:900 23px/1 var(--disp);text-transform:uppercase}
+#p-cities .rows span{padding-right:12px;font-size:16px;line-height:1;color:#3d5248}
+#p-cities .strip{flex:none}
+#p-cities .strip .btn{align-self:stretch;height:auto;margin-right:-56px;min-width:330px;font-size:32px}
+#p-cities .proof{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:clamp(218px,28vh,320px)}
+#p-cities .checks{display:grid;grid-template-rows:1fr 1fr;background:linear-gradient(#175040,#0d3427)}
+#p-cities .check{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:20px;padding:0 40px 0 56px}
+#p-cities .check+.check{border-top:1px solid #2f6b56}
+#p-cities .check svg{width:44px;height:44px;padding:9px;fill:none;stroke:var(--dark);stroke-width:4;background:var(--brass)}
+#p-cities .check h2{font-size:38px}
+#p-cities .check p{margin-top:3px;font-size:17px;line-height:22px}
+#p-cities .check p span{display:block;color:#c2d6ca;font-size:16px}
+#p-cities .check strong{padding:0 22px 0 24px;font:900 34px/48px var(--disp);text-transform:uppercase;color:var(--dark);background:var(--brass);clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+#p-cities .check strong:empty{display:none}
+#p-cities .check.no{background:linear-gradient(#54121c,var(--garnet-deep))}
+#p-cities .check.no svg{background:var(--rose)}
+#p-cities .check.no p span{color:#e5bdb5}
+#p-cities .check.no strong{color:#7a1423;background:var(--ivory)}
+#p-cities .copy{display:flex;flex-direction:column;padding:16px 56px 14px 40px;background:#04110b;border-left:2px solid var(--brass)}
+#p-cities .copy header{display:flex;align-items:baseline;gap:18px;white-space:nowrap}
+#p-cities .copy header p{font-size:16px;color:var(--sage)}
+#p-cities dl{flex:1;display:grid;align-content:space-evenly}
+#p-cities dl div{display:grid;grid-template-columns:250px 1fr;align-items:center;gap:16px}
+#p-cities dt{white-space:nowrap;font-size:18px}
+#p-cities dt span{margin-left:9px;font-size:15px;color:var(--sage);white-space:nowrap}
+#p-cities dd{display:grid;grid-template-columns:1fr 48px;align-items:center;gap:14px}
+#p-cities .cells{display:flex;gap:3px;height:clamp(20px,2.9vh,32px)}
+#p-cities .cells b{flex:1;border:1px solid #2f5a47}
+#p-cities .cells .on{border:0;background:var(--brass)}
+#p-cities .part .cells .on{background:var(--rose)}
+#p-cities dd .num{font-size:36px;text-align:right}
+@media (max-width:1400px) and (min-width:1101px){#p-cities dl div{grid-template-columns:235px 1fr}#p-cities .stage{column-gap:104px}}
+@media (max-width:1100px){
+  #p-cities .stage{--rw:calc(50vw - 28px);--h:36px;flex:none;grid-template-columns:1fr 1fr;column-gap:16px;padding:0 20px 24px}
+  #p-cities .main{grid-column:1/-1;grid-row:1;padding-bottom:24px}
+  #p-cities .main .slots{margin:0 auto}
+  #p-cities .city{grid-row:2}
+  #p-cities .khi .num{margin-left:0}
+  #p-cities .slab{top:auto;bottom:0;height:calc(var(--h)*5 + 164px)}
+  #p-cities .slab.l{width:calc(50% + 14px);clip-path:polygon(0 0,100% 0,calc(100% - 28px) 100%,0 100%)}
+  #p-cities .slab.k2{width:calc(50% + 10px);clip-path:polygon(28px 0,100% 0,100% 100%,0 100%)}
+  #p-cities .city .num{font-size:min(13.2vw,96px)}
+  #p-cities .city p{font-size:16px;line-height:20px;white-space:normal}
+  #p-cities .cnt{display:block}
+  #p-cities .cnt::before{content:none}
+  #p-cities .strip .btn{width:calc(100% + 40px);height:60px;margin:0 -20px -16px;order:4}
+  #p-cities .proof{height:auto;grid-template-columns:1fr}
+  #p-cities .check{grid-template-columns:40px minmax(0,1fr);gap:8px 16px;padding:20px}
+  #p-cities .check svg{width:40px;height:40px;align-self:start}
+  #p-cities .check strong{grid-column:2;justify-self:start}
+  #p-cities .copy{padding:20px;border-left:0;border-top:2px solid var(--brass)}
+  #p-cities .copy header{display:block}
+  #p-cities dl{gap:16px;margin-top:16px}
+  #p-cities dl div{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:600px){#p-cities .rows span{display:none}#p-cities .rows li{grid-template-columns:38px 1fr}}

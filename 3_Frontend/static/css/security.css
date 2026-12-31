@@ -1,0 +1,149 @@
+/* security page: a guarded gate and a permission board. --h = height of the hall */
+#p-security{--h:clamp(300px,calc(100vh - 406px),560px);--gw:clamp(520px,44vw,760px);overflow-x:clip}
+#p-security .hall{position:relative;height:var(--h);overflow:hidden;background:radial-gradient(760px 560px at calc(100% - 340px) 48%,#317c62 0,rgba(31,95,74,.8) 42%,transparent 100%),linear-gradient(#092619,var(--wall) 60%,#0a281d)}
+#p-security .hall::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(246,239,222,.075) 1px,transparent 1px) 0 0/calc(100%/12) 100%,linear-gradient(rgba(246,239,222,.075) 1px,transparent 1px) 0 -1px/100% 25%}
+
+/* two giant words = two users */
+#p-security .roles{position:absolute;left:50px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:calc(var(--h)*.035)}
+#p-security .role{position:relative;display:block;overflow:hidden;cursor:pointer;padding:0 6px;font:900 min(calc(var(--h)*.49),15.6vw)/.8 var(--disp);letter-spacing:-.012em;text-transform:uppercase;text-align:left;color:#95b5a4;transition:color .4s}
+#p-security .role:focus-visible{outline-offset:-3px}
+#p-security .role .big{display:block;padding:.035em 0 .05em;animation:security-rise 1s .3s var(--out) backwards}
+#p-security .role+.role .big{animation-delay:.42s}
+#p-security .role:hover:not(:disabled){color:var(--sage)}
+#p-security .role[aria-pressed=true]{color:var(--ivory)}
+#p-security .role::after{content:"";position:absolute;left:6px;right:6px;bottom:0;height:5px;background:var(--brass-lit);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--out)}
+#p-security .role[aria-pressed=true]::after{transform:none}
+#p-security .role:disabled{cursor:progress}
+
+/* the gate */
+#p-security .gate{position:absolute;right:56px;top:10px;bottom:18px;width:var(--gw);display:flex;flex-direction:column;animation:hang 1.1s .4s var(--out) backwards}
+#p-security .gate .lamp{flex:none}
+#p-security .gate .frame{flex:1;min-height:0}
+#p-security .gate .room{position:relative;height:100%;aspect-ratio:auto;background:#04110b;perspective:1100px}
+/* base.css styles every div inside a frame as a picture: undo that here */
+#p-security :where(.room) :where(div){aspect-ratio:auto;overflow:visible;box-shadow:none}
+#p-security .leaf{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,rgba(246,239,222,.05) 0 1px,transparent 1px 38px),linear-gradient(#1b5a45,#0d3427);box-shadow:inset 0 0 0 2px #7b5a25,inset 0 0 0 12px #123f30,inset 0 0 0 13px #a57b35;transition:transform .8s var(--out)}
+#p-security .leaf.l{left:0;transform-origin:left}
+#p-security .leaf.r{right:0;transform-origin:right}
+#p-security .leaf i{position:absolute;top:50%;width:14px;height:84px;margin-top:-42px;background:var(--metal);box-shadow:0 6px 10px rgba(2,12,8,.6)}
+#p-security .leaf.l i{right:22px}
+#p-security .leaf.r i{left:22px}
+#p-security [data-state=open] .leaf.l{transform:rotateY(-101deg)}
+#p-security [data-state=open] .leaf.r{transform:rotateY(101deg)}
+#p-security [data-state=denied] .leaf.l{animation:security-push .45s .05s}
+#p-security [data-state=denied] .leaf.r{animation:security-push .45s .05s reverse}
+
+#p-security .plate{position:absolute;left:50%;bottom:26px;width:max-content;max-width:calc(100% - 60px);padding:8px 20px 10px;text-align:center;background:var(--night);border:1px solid var(--brass);transform:translateX(-50%);transition:opacity .25s}
+#p-security [data-state=error] .plate{background:var(--garnet)}
+#p-security [data-state=open] .plate,#p-security [data-state=denied] .plate{opacity:0;visibility:hidden}
+
+/* denied: a garnet beam drops across the gate */
+#p-security .beam{position:absolute;left:-4%;right:-4%;top:44%;height:calc(var(--h)*.28);margin-top:calc(var(--h)*-.14);display:grid;place-items:center;background:linear-gradient(#b3283b,var(--garnet) 60%,#6d1220);border-block:3px solid var(--brass);box-shadow:0 18px 26px -6px rgba(2,8,6,.8);transform:translateY(-420px) rotate(-14deg);visibility:hidden;transition:transform .25s ease-in,visibility 0s .25s}
+#p-security .beam strong{font:900 calc(var(--h)*.25)/.8 var(--disp);text-transform:uppercase;color:var(--ivory)}
+#p-security [data-state=denied] .beam{transform:rotate(-3deg);visibility:visible;transition:transform .32s cubic-bezier(.6,0,.9,.4)}
+#p-security [data-state=denied] .beam strong{animation:stamp .3s .28s var(--out) backwards}
+#p-security .refuse{position:absolute;left:28px;right:28px;bottom:22px;padding:9px 18px 11px;line-height:23px;text-align:center;text-wrap:balance;background:var(--night);border:1px solid var(--rose);opacity:0;visibility:hidden}
+#p-security [data-state=denied] .refuse{opacity:1;visibility:visible;transition:opacity .35s .4s}
+
+/* allowed: the gate opens and the rows are inside */
+#p-security .inside{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:10px 42px;background:linear-gradient(#0f3a2c,#07211a);visibility:hidden;transition:visibility 0s .5s}
+#p-security [data-state=open] .inside{visibility:visible;transition:none}
+#p-security .inside .yes{font-size:clamp(58px,calc(var(--h)*.2),104px);line-height:.86;color:var(--brass-lit)}
+#p-security [data-state=open] .yes{animation:stamp .4s .25s var(--out) backwards}
+#p-security .ok{margin:6px 0 8px;color:var(--ivory)}
+#p-security [data-state=open] .ok,#p-security [data-state=open] .rows{animation:fade .6s .4s var(--out) backwards}
+#p-security .rows table{width:100%;border-collapse:collapse;font-size:16px;line-height:20px}
+#p-security .rows th{font-weight:500;font-style:italic;text-align:left;color:var(--sage);border-bottom:1px solid var(--brass);padding:0 14px 3px 0}
+#p-security .rows td{padding:3px 14px 3px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+#p-security .rows .nr{text-align:right;font-variant-numeric:tabular-nums lining-nums}
+#p-security .rows .nr:first-child{text-align:left}
+#p-security .rows :is(th,td):last-child{padding-right:0}
+
+/* permission board */
+#p-security .boardbox{padding:0 56px 14px}
+#p-security .board{width:100%;border-collapse:collapse;table-layout:fixed}
+#p-security caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#p-security .board thead td{width:178px}
+#p-security .board thead th{padding:0;border-left:1px solid var(--line)}
+#p-security .act{position:relative;width:100%;height:78px;padding:0 10px 0 18px;text-align:left;cursor:pointer;transition:background .3s}
+#p-security .act b{display:block;font:800 25px/1.1 var(--disp);text-transform:uppercase;white-space:nowrap}
+#p-security .act small{display:block;font-size:15px;line-height:22px;color:var(--sage);white-space:nowrap}
+#p-security .act::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--brass-lit);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--out)}
+#p-security .act:hover:not(:disabled){background:var(--wall)}
+#p-security .act:hover:not(:disabled)::after,#p-security .act.now::after{transform:none}
+#p-security .act:focus-visible{outline-offset:-3px}
+#p-security .act:disabled{cursor:progress}
+#p-security .board tbody tr{border-top:1px solid var(--line)}
+#p-security .board tbody th{font:900 38px/1 var(--disp);text-align:left;text-transform:uppercase;color:var(--sage);transition:color .4s}
+#p-security .board tbody .mine th{color:var(--brass-lit)}
+#p-security .board tbody td{height:72px;padding:7px;border-left:1px solid var(--line)}
+#p-security .none{padding-left:11px;font-style:italic;color:#8fae9f}
+#p-security .stampit{display:grid;place-items:center;height:58px;font:900 32px/1 var(--disp);text-transform:uppercase;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);animation:stamp .4s var(--out) backwards}
+#p-security td.yes .stampit{color:var(--dark);background:linear-gradient(160deg,#e9c985,var(--brass) 45%,#b1853a)}
+#p-security td.no .stampit{color:var(--ivory);background:linear-gradient(160deg,#b3283b,var(--garnet) 50%,#6d1220)}
+#p-security .rule{padding-top:11px;border-top:1px solid var(--line);color:var(--sage);line-height:24px}
+
+@keyframes security-rise{from{transform:translateY(105%)}}
+@keyframes security-push{0%,100%{transform:none}25%{transform:rotateY(-9deg)}50%{transform:rotateY(4deg)}75%{transform:rotateY(-3deg)}}
+
+/* big screens: use the extra height for the board */
+@media (min-height:1000px) and (min-width:1101px){
+  #p-security{--h:clamp(300px,calc(100vh - 452px),620px)}
+  #p-security .board tbody td{height:96px}
+  #p-security .stampit{height:82px;font-size:42px}
+  #p-security .rows table{font-size:19px;line-height:26px}
+  #p-security .rows td{padding-block:6px}
+  #p-security .ok{font-size:20px;margin:10px 0 16px}
+  #p-security :is(.refuse,.plate){font-size:20px;line-height:27px}
+}
+/* narrow laptops and projectors */
+@media (min-width:1101px) and (max-width:1339px){
+  #p-security{--gw:44vw}
+  #p-security .role{font-size:min(calc(var(--h)*.49),14.4vw)}
+  #p-security .board thead td{width:140px}
+  #p-security .act{padding:0 4px 0 11px}
+  #p-security .act b{font-size:21px}
+  #p-security .act small{font-size:15px;letter-spacing:-.02em}
+}
+@media (min-width:1101px) and (max-width:1239px){#p-security .act small{display:none}}
+/* short laptop windows: verdict and message share one line */
+@media (min-width:1101px) and (max-height:750px){
+  #p-security .inside{display:grid;grid-template-columns:auto 1fr;align-content:center;align-items:center;column-gap:20px;padding-block:0}
+  #p-security .inside .yes{font-size:48px}
+  #p-security .ok{margin:0}
+  #p-security .rows{grid-column:1/-1;margin-top:4px}
+  #p-security .rows td{padding-block:1px 2px}
+  #p-security .beam{top:32%;height:calc(var(--h)*.25);margin-top:calc(var(--h)*-.125)}
+  #p-security .beam strong{font-size:calc(var(--h)*.22)}
+  #p-security .refuse{bottom:18px}
+}
+@media (max-width:1100px){
+  #p-security{--h:400px;--gw:auto}
+  #p-security .hall{height:auto;padding:24px 20px}
+  #p-security .roles{position:static;gap:10px}
+  #p-security .role{font-size:min(23vw,190px);padding:0}
+  #p-security .role::after{left:0;right:0}
+  #p-security .gate{position:relative;inset:auto;width:auto;height:420px;margin-top:20px}
+  #p-security .inside{padding:10px 20px}
+  #p-security .inside .yes{font-size:58px}
+  #p-security .rows{overflow-x:auto}
+  #p-security .rows table{font-size:15px}
+  #p-security .rows :is(th,td){padding-right:10px}
+  #p-security .boardbox{padding:0 20px 24px}
+}
+/* phone: every action becomes one row, the two roles are the columns */
+@media (max-width:1100px){
+  #p-security .board,#p-security .board thead,#p-security .board tbody{display:block}
+  #p-security .board{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2fr)}
+  #p-security .board thead tr,#p-security .board tbody tr{display:flex;flex-direction:column;border:0}
+  #p-security .board tbody{display:grid;grid-template-columns:1fr 1fr}
+  #p-security .board thead td{width:auto;height:52px}
+  #p-security .board thead th{border:0;border-top:1px solid var(--line)}
+  #p-security .act{padding:0 6px 0 0}
+  #p-security .act b{font-size:21px;white-space:normal}
+  #p-security .act small{display:none}
+  #p-security .board tbody th{height:52px;font-size:26px;line-height:52px;text-align:center}
+  #p-security .board tbody td{height:79px;padding:9px 3px;border:0;border-top:1px solid var(--line);display:grid;align-items:center}
+  #p-security .none{padding:0;text-align:center;font-size:15px}
+  #p-security .stampit{font-size:21px;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+}

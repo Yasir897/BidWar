@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BidWar</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23c99c4c' d='M0 0h20L12 32H0z'/><path fill='%238c1b2b' d='M22 0h10v32H14z'/></svg>">
+<link rel="stylesheet" href="/static/css/fonts.css">
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/home.css">
+<link rel="stylesheet" href="/static/css/battle.css">
+<link rel="stylesheet" href="/static/css/audit.css">
+<link rel="stylesheet" href="/static/css/speed.css">
+<link rel="stylesheet" href="/static/css/security.css">
+<link rel="stylesheet" href="/static/css/cities.css">
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="logo" href="#home">Bid<b>War</b></a>
+  <div class="links">
+    <a href="#home">Live Auctions</a><a href="#battle">Bid Battle</a><a href="#audit">Audit Log</a>
+    <a href="#speed">Speed Test</a><a href="#security">Security</a><a href="#cities">City Sites</a>
+  </div>
+  <button class="sqlbtn" id="sqlbtn" aria-expanded="false" aria-controls="drawer">Show SQL</button>
+</nav>
+<main id="app">
+  <section class="page" id="p-home"></section>
+  <section class="page" id="p-battle"></section>
+  <section class="page" id="p-audit"></section>
+  <section class="page" id="p-speed"></section>
+  <section class="page" id="p-security"></section>
+  <section class="page" id="p-cities"></section>
+</main>
+<aside id="drawer" aria-label="SQL behind this page">
+  <header><h2>SQL behind this page</h2><button class="again" id="sqlclose">Close</button></header>
+  <div id="sqllist"></div>
+  <footer><span>Put all auctions back to the start</span><button class="again" id="reset">Reset demo</button></footer>
+</aside>
+<div id="toast" role="status"></div>
+<div id="wipe" aria-hidden="true"><i></i><i></i></div>
+<script src="/static/vendor/gsap.min.js"></script>
+<script src="/static/js/core.js"></script>
+<script src="/static/js/home.js"></script>
+<script src="/static/js/battle.js"></script>
+<script src="/static/js/audit.js"></script>
+<script src="/static/js/speed.js"></script>
+<script src="/static/js/security.js"></script>
+<script src="/static/js/cities.js"></script>
+<script>BW.start()</script>
+</body>
+</html>
